@@ -1,0 +1,19 @@
+name: Minimal DAST Scan
+
+on: [push, pull_request]
+
+jobs:
+  dast:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run OWASP ZAP scan
+        uses: zaproxy/action-full-scan@v0.7.0
+        with:
+          target: 'https://example.com'  # replace with your app URL
+          cmd_options: '-r zap_report.html'
+
+      - name: Upload scan report
+        uses: actions/upload-artifact@v3
+        with:
+          name: zap-report
+          path: zap_report.html
